@@ -40,7 +40,10 @@
   color: var(--dsw-alias-label-secondary);
 }
 
-/* Table shared by the turn rows and their nested step rows. */
+/* Table shared by the turn rows and their nested step rows. The surface is owned
+   here rather than inherited from the host: a theme may set --dsw-alias-bg-base
+   to transparent and paint the column with its own layer, which leaves the rows
+   unreadable once the sticky header's own bg-layer-1 is the only painted band. */
 .table {
   width: 100%;
   table-layout: fixed;
@@ -48,6 +51,7 @@
   border-spacing: 0;
   font: var(--dsw-font-xxs-12);
   font-variant-numeric: tabular-nums;
+  background: var(--dsw-alias-bg-layer-1);
 }
 
 /* Scope | question | did | seven metrics | total time; fixed widths keep the
@@ -902,7 +906,9 @@
   color: var(--dsw-alias-state-error-primary);
 }
 
-/* Footer controls: the passive table summary plus expand/collapse everything. */
+/* Footer controls: the passive table summary plus expand/collapse everything.
+   Carries the same surface as .table: it is a sibling of the scrollport, not a
+   child, so without its own background it floats over the host column. */
 .toolbar {
   display: flex;
   align-items: center;
@@ -911,6 +917,7 @@
   padding: 8px 0;
   border-top: 0.5px solid var(--dsw-alias-border-l1);
   font: var(--dsw-font-xxs-12);
+  background: var(--dsw-alias-bg-layer-1);
 }
 
 .controls {
